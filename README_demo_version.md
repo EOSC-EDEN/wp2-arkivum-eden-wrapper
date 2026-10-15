@@ -138,10 +138,11 @@ A successful upload returns HTTP `200 OK` and information about the file, includ
 You can also upload an entire directory recursively while preserving its folder structure. This Bash/Zsh-compatible example uploads files from a local `format-corpus` directory:
 
 ```bash
-find "format-corpus" -type f -print0 | while IFS= read -r -d '' file; do
-  relative="${file#format-corpus/}"
+find "demo/eden-test-dataset" -type f ! -name '.DS_Store' -print0 |
+while IFS= read -r -d '' file; do
+  relative="${file#demo/eden-test-dataset/}"
   subfolder="$(dirname "$relative")"
-  target="EDEN/demo/format-corpus"
+  target="EDEN/demo/eden-test-dataset"
 
   if [ "$subfolder" != "." ]; then
     target="$target/$subfolder"
@@ -156,6 +157,8 @@ find "format-corpus" -type f -print0 | while IFS= read -r -d '' file; do
     -F "folder=$target" \
     -F "locationId=eden01-ingest" \
     -w '\nHTTP %{http_code}\n'
+
+  sleep 1
 done
 ```
 
