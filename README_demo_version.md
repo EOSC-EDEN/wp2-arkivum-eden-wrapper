@@ -53,6 +53,9 @@ Processing completes
 Download JSON
 ```
 
+## Prerequisites
+The commands in this document use CURL, which is commonly used to make HTTP calls from a terminal instance.
+
 ## 1. Request access
 
 Access to the EDEN Wrapper API is provided using a dedicated service account and client credentials.
@@ -71,17 +74,19 @@ Once approved, you will receive:
 
 Keep passwords, client secrets and access tokens secure. Consider using a password manager.
 
+Available environments: [eden01, eden02, eden03]
+
 ## 2. Authenticate
 
 Wrapper requests must include a Keycloak access token. Open a terminal and set your connection details:
 
 ```bash
-export TOKEN_URL='https://auth.e06.ie.dev.arkivum.org/auth/realms/eden01/protocol/openid-connect/token'
-export API_BASE_URL='https://eden01.e06.ie.dev.arkivum.org/api/wrapper'
-export CLIENT_ID='svc-client-id'
+export TOKEN_URL='https://auth.e06.ie.dev.arkivum.org/auth/realms/[environment_here]/protocol/openid-connect/token'
+export API_BASE_URL='https://[environment_here].e06.ie.dev.arkivum.org/api/wrapper'
+export CLIENT_ID='svc-[client-id]'
 ```
 
-This guide uses the `eden01` environment as an example. Your assigned environment may instead be `eden02` or `eden03`. Ensure that both `TOKEN_URL` and `API_BASE_URL` correspond to your assigned tenant.
+Your assigned environment may be `eden01`, `eden02` or `eden03`. Ensure that both `TOKEN_URL` and `API_BASE_URL` correspond to your assigned environment.
 
 Enter your client secret securely:
 
